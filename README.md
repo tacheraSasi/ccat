@@ -11,7 +11,7 @@ A minimal command-line tool that reads a file and copies its contents to the cli
 
 ## Requirements
 
-- [Zig](https://ziglang.org/download/) >= 0.15.2
+- [Zig](https://ziglang.org/download/) >= 0.17.0
 - A supported clipboard tool on Linux (`wl-copy` or `xclip`)
 
 ## Build
@@ -32,13 +32,22 @@ The binary will be at `zig-out/bin/ccat`.
 
 ```sh
 ccat <file_path>
+ccat < input.txt
 ```
+
+When no file path is given, `ccat` reads from stdin.
 
 **Examples:**
 
 ```sh
 # Copy the contents of a file to the clipboard
 ccat README.md
+
+# Copy piped input to the clipboard
+cat README.md | ccat
+
+# Run directly through the build system
+zig build run -- README.md
 
 # Then paste it anywhere with Ctrl+V / Cmd+V
 ```

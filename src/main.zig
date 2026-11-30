@@ -13,14 +13,14 @@ pub fn main(init: std.process.Init) !void {
     var stdin_buffer: [4096]u8 = undefined;
     var stdin_reader = std.Io.File.stdin().reader(io, &stdin_buffer);
     const stdin = &stdin_reader.interface;
-    
+
     if (args.len < 2) {
         const stdin_content = stdin.allocRemaining(allocator, .unlimited) catch |err| {
             try printErr(io, "Error: failed reading stdin: {s}\n", .{@errorName(err)});
             return;
         };
         defer allocator.free(stdin_content);
-    
+
         if (stdin_content.len == 0) {
             try printErr(io, "\nError: stdin is empty, nothing to copy.\n", .{});
             return;
@@ -28,7 +28,6 @@ pub fn main(init: std.process.Init) !void {
         try copy(io, stdin_content);
         return;
     }
-
 
     const filePath = args[1];
 
@@ -61,7 +60,7 @@ pub fn main(init: std.process.Init) !void {
 }
 
 fn copy(io: std.Io, content: []const u8) !void {
-    const clipboard_cmd = switch (builtin.os.tag) {
+    const clipboard_cmd = switch (builtin.target.os.tag) {
         .macos => "pbcopy",
         .linux => blk: {
             if (isCommandAvailable(io, "wl-copy")) {
